@@ -1,47 +1,55 @@
 class Solution {
     public int[] searchRange(int[] nums, int target) {
 
-        int p = lowerBond(nums,target);
-        int q = upperBond(nums,target);
-        if (p == -1 || p == nums.length || nums[p] != target) {
-            return new int[] {-1, -1};
+        int[] arr = new int[2];
+
+        arr[0] = lowerBound(nums,target);
+
+        if (arr[0] == nums.length || nums[arr[0]] != target) {
+            return new int[]{-1, -1};
         }
 
+        arr[1] = upperBound(nums,target) - 1;
 
-        return new int[] {p, q == -1 ? nums.length - 1 : q - 1};
-        
-        
+        return arr;
+
     }
 
-    private int lowerBond(int[] nums, int target){
-        int n = nums.length;
-        int ans=-1; int low=0; int high=n-1;
+    private int lowerBound(int[] nums, int target) {
+        int low = 0;
+        int high = nums.length - 1;
+        int ans = nums.length;         
+        while (low <= high) {           
 
-        while(low <= high){
-            int mid = low + (high - low)/2;
+            int mid = low + (high - low) / 2;
 
             if(nums[mid] >= target){
-                ans = mid;
-                high = mid-1;
+                 ans = mid;
+
+                 high = mid - 1;
+
 
             }else{
-                low = mid+1;
+                low = mid + 1;
             }
         }
 
         return ans;
     }
 
-    private int upperBond(int[] nums, int target){
-        int n= nums.length;
-        int ans = -1; int low=0; int high=n-1;
 
-        while(low <= high){
+    private int upperBound(int[] nums, int target){
+        int low = 0;
+        int high = nums.length-1;
+        int ans = nums.length;          
+
+        while(low <= high){             
             int mid = low + (high - low)/2;
 
             if(nums[mid] > target){
                 ans = mid;
-                high = mid-1;
+
+                high = mid - 1;
             }else{
                 low = mid + 1;
             }
