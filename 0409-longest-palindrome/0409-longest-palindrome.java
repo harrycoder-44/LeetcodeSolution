@@ -1,31 +1,26 @@
 class Solution {
     public int longestPalindrome(String s) {
-        int[] freq = new int[128];
-        int ans = 0;
-
+        HashMap<Character, Integer> map = new HashMap<>();
         for(char c : s.toCharArray()){
-            freq[c]++;
+
+            map.put(c,map.getOrDefault(c,0)+1);
+
         }
 
-        boolean hasodd = false;
+        int cnt = 0; int snt = 0;
 
+        for(Map.Entry<Character, Integer> entry : map.entrySet()) {
 
-        for(int j=0; j<128; j++){
-            ans += (freq[j]/2) * 2;
+            if(entry.getValue() >= 2){
+                cnt += entry.getValue() / 2;
+            }
 
-            if(freq[j]%2 == 1){
-                hasodd = true;
+            if(entry.getValue() % 2 == 1 && snt == 0){
+                snt++;
             }
 
         }
 
-        if(hasodd){
-            ans++;
-        }
-
-
-        return ans;
-        
-
+        return cnt * 2 + snt;
     }
 }
