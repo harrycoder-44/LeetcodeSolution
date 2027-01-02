@@ -1,20 +1,24 @@
 class Solution {
     public int secondHighest(String s) {
-        int max=-1;
-        int max2=-1;
 
-        for(char c:s.toCharArray()){
-            if(Character.isDigit(c)){
-                int digit= c-'0';
-                if(digit > max){
-                    max2=max;
-                    max=digit;
+        int largest = -1;                    
+        int sclargest = -1;
+
+        for(char ch : s.toCharArray()){
+            if(Character.isDigit(ch)){
+                int n = ch - '0';            
+
+                if(n > largest){
+                    sclargest = largest;     
+                    largest = n;
                 }
-                else if(digit < max && digit > max2) {
-                    max2 = digit;
-                }    
+                else if(n > sclargest && n < largest){
+                    sclargest = n;
+                }
             }
         }
-        return max2;
+
+        return sclargest;
+        
     }
 }
